@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="-3 0 172 172" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Group</title>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Group" transform="translate(8, 8)">
+            <polygon id="Path" stroke="#000000" stroke-width="15" stroke-linejoin="round" points="75 0 92 12 113 10 121 29 140 39 138 60 150 78 138 96 140 117 121 127 113 146 92 144 75 156 58 144 37 146 29 127 10 117 12 96 0 78 12 60 10 39 29 29 37 10 58 12"></polygon>
+            <path d="M75,44 C87,44 95,52 95,63 C95,70 91,76 85,79 L91,110 L59,110 L65,79 C59,76 55,70 55,63 C55,52 63,44 75,44 Z" id="Path" fill="#000000"></path>
+        </g>
+    </g>
+</svg>

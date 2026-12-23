@@ -1,0 +1,13 @@
+// Sparkle 2 update configuration.
+//
+// MacAuth ships through macloving.app. MaclovingKit supplies the feed
+// (https://macloving.app/api/v1/apps/macauth/appcast.xml), so Info.plist sets
+// no SUFeedURL. This is the public half of the EdDSA key created with
+// `generate_keys --account macauth`; the private key stays in the release
+// Mac's login Keychain, never in this repository. Never change it: shipped
+// copies only accept updates signed with the matching private key.
+MACAUTH_SPARKLE_PUBLIC_KEY = 2kNy4TYb4/EmBfAcyGbfXog5v65f0euIjFn9WtKltRo=
+
+// Updates.local.xcconfig (git-ignored) may set MACAUTH_SPARKLE_PUBLIC_KEY to
+// empty to build without updates.
+#include? "Updates.local.xcconfig"

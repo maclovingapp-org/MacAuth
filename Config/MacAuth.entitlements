@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Every entitlement is explained in Docs/Permissions.md. -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- MacAuth's own Keychain group, listed first so it is the default for new items.
+	     It makes Xcode embed a provisioning profile with the application identifier,
+	     which the data-protection Keychain requires (see Docs/Security.md). Never add
+	     a shared group ahead of it: OTP secrets would land in that group. -->
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	</array>
+	<!-- Import QR images and save/open encrypted backups chosen in open/save panels. -->
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+	<!-- Sparkle: fetch the signed HTTPS appcast once a feed is configured. -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<!-- Sparkle's documented requirement for sandboxed apps (Installer Launcher Service). -->
+	<key>com.apple.security.temporary-exception.mach-lookup.global-name</key>
+	<array>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER)-spks</string>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER)-spki</string>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,218 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Account deleted": {
+      "comment": "Toast shown after deleting one account, with Undo.",
+      "extractionState": "manual"
+    },
+    "Add Account": {
+      "comment": "Confirm button that saves a new account.",
+      "extractionState": "manual"
+    },
+    "Add Anyway": {
+      "comment": "Confirm button when the account is a duplicate of an existing one.",
+      "extractionState": "manual"
+    },
+    "Add this account?": {
+      "comment": "Title of the confirmation sheet shown before saving a scanned or pasted account.",
+      "extractionState": "manual"
+    },
+    "Add your first account": {
+      "comment": "Empty state title shown before any accounts exist.",
+      "extractionState": "manual"
+    },
+    "Added securely": {
+      "comment": "Brief confirmation after an account is saved.",
+      "extractionState": "manual"
+    },
+    "All Codes": {
+      "comment": "Sidebar item showing every account.",
+      "extractionState": "manual"
+    },
+    "Allow MacAuth to see the QR code you choose": {
+      "comment": "Title of the pre-permission explanation sheet for screen scanning.",
+      "extractionState": "manual"
+    },
+    "Check Again": {
+      "comment": "Re-checks whether screen access has been granted.",
+      "extractionState": "manual"
+    },
+    "Check for Updates…": {
+      "comment": "Menu item that checks for app updates.",
+      "extractionState": "manual"
+    },
+    "Continue to macOS Permission": {
+      "comment": "Primary button that triggers the macOS permission prompt.",
+      "extractionState": "manual"
+    },
+    "Copied": {
+      "comment": "Brief confirmation after a code is copied.",
+      "extractionState": "manual"
+    },
+    "Copy & Advance Counter": {
+      "comment": "Menu item that generates, copies, and advances an HOTP code.",
+      "extractionState": "manual"
+    },
+    "Copy Setup Key…": {
+      "comment": "Button that copies an account's secret after authentication.",
+      "extractionState": "manual"
+    },
+    "Diagnostics…": {
+      "comment": "Opens the redacted local diagnostics report.",
+      "extractionState": "manual"
+    },
+    "Enter Setup Key": {
+      "comment": "Action: type the setup key manually.",
+      "extractionState": "manual"
+    },
+    "Enter Setup Key…": {
+      "comment": "Menu/button that opens the manual setup key sheet.",
+      "extractionState": "manual"
+    },
+    "Export Encrypted Backup…": {
+      "comment": "Menu item: save an encrypted backup of all accounts.",
+      "extractionState": "manual"
+    },
+    "Favorites": {
+      "comment": "Sidebar item showing favorite accounts.",
+      "extractionState": "manual"
+    },
+    "Generate": {
+      "comment": "Button that generates the next counter-based (HOTP) code.",
+      "extractionState": "manual"
+    },
+    "Generate Next Code": {
+      "comment": "Menu item that generates the next counter-based (HOTP) code.",
+      "extractionState": "manual"
+    },
+    "Groups": {
+      "comment": "Sidebar section header for user-created groups.",
+      "extractionState": "manual"
+    },
+    "Import QR Image": {
+      "comment": "Action: choose an image file containing a QR code.",
+      "extractionState": "manual"
+    },
+    "Import QR Image…": {
+      "comment": "Menu/button that opens a file picker for a QR image.",
+      "extractionState": "manual"
+    },
+    "Keep each service’s recovery codes somewhere separate from this Mac, such as a password manager or printed copy.": {
+      "comment": "One-time reminder banner after a few accounts are added.",
+      "extractionState": "manual"
+    },
+    "Local build — updates are off": {
+      "comment": "Updates status when the build has no update signing key, or updates are turned off.",
+      "extractionState": "manual"
+    },
+    "MacAuth Is Locked": {
+      "comment": "Title shown on the lock surface.",
+      "extractionState": "manual"
+    },
+    "New Group": {
+      "comment": "Sidebar button to create a group.",
+      "extractionState": "manual"
+    },
+    "No audio, no continuous recording, no background capture, no cloud upload.": {
+      "comment": "Lists what screen scanning never does.",
+      "extractionState": "manual"
+    },
+    "Not Now": {
+      "comment": "Dismisses the permission explanation without asking macOS.",
+      "extractionState": "manual"
+    },
+    "Only the account details you confirm. The captured image is discarded immediately after QR detection.": {
+      "comment": "Explains data retention for screen scanning.",
+      "extractionState": "manual"
+    },
+    "Only the window or display you select, for one still frame.": {
+      "comment": "Explains the scope of screen access.",
+      "extractionState": "manual"
+    },
+    "Open System Settings": {
+      "comment": "Opens the System Settings app.",
+      "extractionState": "manual"
+    },
+    "Paste QR or Setup Link": {
+      "comment": "Menu item: read a QR image or otpauth link from the clipboard, only when chosen.",
+      "extractionState": "manual"
+    },
+    "Quit MacAuth": {
+      "comment": "Quits the app so macOS can apply a permission change.",
+      "extractionState": "manual"
+    },
+    "Recently Added": {
+      "comment": "Sidebar item showing accounts added in the last two weeks.",
+      "extractionState": "manual"
+    },
+    "Restore from Backup…": {
+      "comment": "Menu item: open an encrypted MacAuth backup.",
+      "extractionState": "manual"
+    },
+    "Scan from Screen": {
+      "comment": "Primary action: read a QR code shown in another window or display.",
+      "extractionState": "manual"
+    },
+    "Search codes": {
+      "comment": "Placeholder in the search field. Search covers names, groups, and notes, never secrets.",
+      "extractionState": "manual"
+    },
+    "Show Setup Key…": {
+      "comment": "Button that reveals an account's secret after authentication.",
+      "extractionState": "manual"
+    },
+    "Undo": {
+      "comment": "Undo action in the deletion toast.",
+      "extractionState": "manual"
+    },
+    "Unlock with Apple Watch": {
+      "comment": "Unlock button when Apple Watch unlock is available.",
+      "extractionState": "manual"
+    },
+    "Unlock with Password": {
+      "comment": "Unlock button when only the Mac password is available.",
+      "extractionState": "manual"
+    },
+    "Unlock with Touch ID": {
+      "comment": "Unlock button when Touch ID is available.",
+      "extractionState": "manual"
+    },
+    "Use an Image Instead": {
+      "comment": "Secondary button that opens the QR image import panel instead.",
+      "extractionState": "manual"
+    },
+    "What MacAuth does not do": {
+      "comment": "Heading in the permission explanation.",
+      "extractionState": "manual"
+    },
+    "What MacAuth sees": {
+      "comment": "Heading in the permission explanation.",
+      "extractionState": "manual"
+    },
+    "What is kept": {
+      "comment": "Heading in the permission explanation.",
+      "extractionState": "manual"
+    },
+    "You can import or paste a QR image, or enter the setup key, without this permission.": {
+      "comment": "Offers permission-free alternatives.",
+      "extractionState": "manual"
+    },
+    "Your Mac’s clock changed. Verification codes depend on the correct time in Date & Time settings.": {
+      "comment": "Banner shown after a large system clock change.",
+      "extractionState": "manual"
+    },
+    "Your secret keys stay on this Mac, protected by the Keychain.": {
+      "comment": "Empty state one-sentence privacy statement.",
+      "extractionState": "manual"
+    },
+    "Your verification codes are hidden until you unlock.": {
+      "comment": "Subtitle on the lock surface.",
+      "extractionState": "manual"
+    },
+    "macOS requires Screen & System Audio Recording permission before MacAuth can read a QR code shown in another app.": {
+      "comment": "Explains why the system permission is needed. 'Screen & System Audio Recording' is the macOS privacy category name.",
+      "extractionState": "manual"
+    }
+  },
+  "version": "1.0"
+}

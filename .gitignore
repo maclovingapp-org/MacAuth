@@ -1,0 +1,15 @@
+# Build products
+/dist/
+/.build/
+/DerivedData/
+/Packages/MacAuthCore/.build/
+/Packages/MacAuthCore/.swiftpm/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+.DS_Store
+
+# Local-only configuration (never commit update keys or team IDs)
+/Config/Updates.local.xcconfig
+/Config/Signing.local.xcconfig
+graphify-out/

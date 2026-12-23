@@ -1,0 +1,11 @@
+{
+  "batch_2_of_3": "otpauth-migration://offline?data=CiIKFAECAwQFBgcICQoLDA0ODxAREhMUEgRkYXZlIAEoATACEAEYAyABKMef%2F%2F%2F%2F%2F%2F%2F%2F%2FwE%3D",
+  "current_version": "otpauth-migration://offline?data=Ci4KFDEyMzQ1Njc4OTAxMjM0NTY3ODkwEgdjdXJyZW50GgdFeGFtcGxlIAEoATACEAIYASgB",
+  "empty": "otpauth-migration://offline?data=EAEYASgB",
+  "future_version": "otpauth-migration://offline?data=Ci0KFDEyMzQ1Njc4OTAxMjM0NTY3ODkwEgZmdXR1cmUaB0V4YW1wbGUgASgBMAIQAxgBKAE%3D",
+  "invalid_batch": "otpauth-migration://offline?data=CigKFDEyMzQ1Njc4OTAxMjM0NTY3ODkwEgF4GgdFeGFtcGxlIAEoATACEAEYAiAFKAE%3D",
+  "multi_mixed": "otpauth-migration://offline?data=CkgKIDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyEhFjYXJvbEBleGFtcGxlLm9yZxoLU2FtcGxlIEJhbmsgAigCMAIKNAoUAQIDBAUGBwgJCgsMDQ4PEBESExQSC1dpZGdldHM6Ym9iGgdXaWRnZXRzIAEoATABOAUKSAogMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTISEWNhcm9sQGV4YW1wbGUub3JnGgtTYW1wbGUgQmFuayACKAIwAgotChClpaWlpaWlpaWlpaWlpaWlEgZsZWdhY3kaC09sZCBTZXJ2aWNlIAQoATACCigKEKWlpaWlpaWlpaWlpaWlpaUSB25vLXR5cGUaB1Vua25vd24gASgBEAEYASgH",
+  "single_totp": "otpauth-migration://offline?data=CjgKFDEyMzQ1Njc4OTAxMjM0NTY3ODkwEhFhbGljZUBleGFtcGxlLmNvbRoHRXhhbXBsZSABKAEwAhABGAEoKg%3D%3D",
+  "truncated": "otpauth-migration://offline?data=CjgKFDEyMzQ1Njc4OTAxMjM0NTY3ODkwEhFhbGljZUBleGFtcGxlLmNvbRoHRXhhbXBsZSABKAEwAhA%3D",
+  "unknown_field": "otpauth-migration://offline?data=CjgKFDEyMzQ1Njc4OTAxMjM0NTY3ODkwEhFhbGljZUBleGFtcGxlLmNvbRoHRXhhbXBsZSABKAEwAhABGAEoKpgGAQ%3D%3D"
+}

@@ -1,0 +1,16 @@
+// Base configuration for the MacAuth project (all targets inherit it).
+#include "Version.xcconfig"
+#include "Updates.xcconfig"
+
+// Apple silicon only. Sparkle and the Swift back-deployment libraries arrive as
+// Universal binaries; script/thin-frameworks.sh (the scheme's build post-action)
+// thins them to arm64.
+ARCHS = arm64
+
+// Signed automatically with the Macloving / Studio team. Releases are
+// re-signed with Developer ID by the Macloving release script.
+// Signing.local.xcconfig (git-ignored) can override both, e.g.
+// CODE_SIGN_IDENTITY = - for ad-hoc "Sign to Run Locally" builds.
+CODE_SIGN_IDENTITY = Apple Development
+DEVELOPMENT_TEAM =
+#include? "Signing.local.xcconfig"

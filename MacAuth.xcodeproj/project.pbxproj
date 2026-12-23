@@ -1,0 +1,601 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA0000000000004D41430017 /* MacAuthCore in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000004D41430015 /* MacAuthCore */; };
+		AA0000000000004D41430018 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000004D41430016 /* Sparkle */; };
+		AA0000000000004D41430034 /* MaclovingKit in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000004D41430033 /* MaclovingKit */; };
+		AA0000000000004D41430036 /* MaclovingOnboarding in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000004D41430035 /* MaclovingOnboarding */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AA0000000000004D41430022 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA0000000000004D41430001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA0000000000004D41430008;
+			remoteInfo = MacAuth;
+		};
+		AA0000000000004D41430023 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA0000000000004D41430001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA0000000000004D41430008;
+			remoteInfo = MacAuth;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		AA0000000000004D4143000B /* MacAuth.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacAuth.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000004D4143000C /* MacAuthTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacAuthTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000004D4143000D /* MacAuthUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacAuthUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000004D4143000E /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
+		AA0000000000004D4143000F /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
+		AA0000000000004D41430010 /* Updates.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Updates.xcconfig; sourceTree = "<group>"; };
+		AA0000000000004D41430011 /* MacAuth-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "MacAuth-Info.plist"; sourceTree = "<group>"; };
+		AA0000000000004D41430012 /* MacAuth.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MacAuth.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		AA0000000000004D41430005 /* MacAuth */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MacAuth;
+			sourceTree = "<group>";
+		};
+		AA0000000000004D41430006 /* MacAuthTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MacAuthTests;
+			sourceTree = "<group>";
+		};
+		AA0000000000004D41430007 /* MacAuthUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MacAuthUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AA0000000000004D4143001A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000004D41430017 /* MacAuthCore in Frameworks */,
+				AA0000000000004D41430018 /* Sparkle in Frameworks */,
+				AA0000000000004D41430034 /* MaclovingKit in Frameworks */,
+				AA0000000000004D41430036 /* MaclovingOnboarding in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000004D4143001D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000004D41430020 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AA0000000000004D41430002 = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000004D41430004 /* Config */,
+				AA0000000000004D41430005 /* MacAuth */,
+				AA0000000000004D41430006 /* MacAuthTests */,
+				AA0000000000004D41430007 /* MacAuthUITests */,
+				AA0000000000004D41430003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AA0000000000004D41430004 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000004D4143000E /* Shared.xcconfig */,
+				AA0000000000004D4143000F /* Version.xcconfig */,
+				AA0000000000004D41430010 /* Updates.xcconfig */,
+				AA0000000000004D41430011 /* MacAuth-Info.plist */,
+				AA0000000000004D41430012 /* MacAuth.entitlements */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		AA0000000000004D41430003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000004D4143000B /* MacAuth.app */,
+				AA0000000000004D4143000C /* MacAuthTests.xctest */,
+				AA0000000000004D4143000D /* MacAuthUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA0000000000004D41430008 /* MacAuth */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0000000000004D41430029 /* Build configuration list for PBXNativeTarget "MacAuth" */;
+			buildPhases = (
+				AA0000000000004D41430019 /* Sources */,
+				AA0000000000004D4143001A /* Frameworks */,
+				AA0000000000004D4143001B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				AA0000000000004D41430005 /* MacAuth */,
+			);
+			name = MacAuth;
+			packageProductDependencies = (
+				AA0000000000004D41430015 /* MacAuthCore */,
+				AA0000000000004D41430016 /* Sparkle */,
+				AA0000000000004D41430033 /* MaclovingKit */,
+				AA0000000000004D41430035 /* MaclovingOnboarding */,
+			);
+			productName = MacAuth;
+			productReference = AA0000000000004D4143000B /* MacAuth.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AA0000000000004D41430009 /* MacAuthTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0000000000004D4143002C /* Build configuration list for PBXNativeTarget "MacAuthTests" */;
+			buildPhases = (
+				AA0000000000004D4143001C /* Sources */,
+				AA0000000000004D4143001D /* Frameworks */,
+				AA0000000000004D4143001E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA0000000000004D41430024 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				AA0000000000004D41430006 /* MacAuthTests */,
+			);
+			name = MacAuthTests;
+			productName = MacAuthTests;
+			productReference = AA0000000000004D4143000C /* MacAuthTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		AA0000000000004D4143000A /* MacAuthUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0000000000004D4143002F /* Build configuration list for PBXNativeTarget "MacAuthUITests" */;
+			buildPhases = (
+				AA0000000000004D4143001F /* Sources */,
+				AA0000000000004D41430020 /* Frameworks */,
+				AA0000000000004D41430021 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA0000000000004D41430025 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				AA0000000000004D41430007 /* MacAuthUITests */,
+			);
+			name = MacAuthUITests;
+			productName = MacAuthUITests;
+			productReference = AA0000000000004D4143000D /* MacAuthUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA0000000000004D41430001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					AA0000000000004D41430008 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					AA0000000000004D41430009 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = AA0000000000004D41430008;
+					};
+					AA0000000000004D4143000A = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = AA0000000000004D41430008;
+					};
+				};
+			};
+			buildConfigurationList = AA0000000000004D41430026 /* Build configuration list for PBXProject "MacAuth" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AA0000000000004D41430002;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				AA0000000000004D41430013 /* XCLocalSwiftPackageReference "Packages/MacAuthCore" */,
+				AA0000000000004D41430014 /* XCRemoteSwiftPackageReference "Sparkle" */,
+				AA0000000000004D41430032 /* XCRemoteSwiftPackageReference "MaclovingKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AA0000000000004D41430003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA0000000000004D41430008 /* MacAuth */,
+				AA0000000000004D41430009 /* MacAuthTests */,
+				AA0000000000004D4143000A /* MacAuthUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA0000000000004D4143001B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000004D4143001E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000004D41430021 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AA0000000000004D41430019 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000004D4143001C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000004D4143001F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AA0000000000004D41430024 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA0000000000004D41430008 /* MacAuth */;
+			targetProxy = AA0000000000004D41430022 /* PBXContainerItemProxy */;
+		};
+		AA0000000000004D41430025 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA0000000000004D41430008 /* MacAuth */;
+			targetProxy = AA0000000000004D41430023 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		AA0000000000004D41430027 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AA0000000000004D4143000E /* Shared.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_CALL = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		AA0000000000004D41430028 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AA0000000000004D4143000E /* Shared.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_CALL = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		AA0000000000004D4143002A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/MacAuth.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/MacAuth-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = MacAuth;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Macloving, a Space Cherries LLC product. All rights reserved.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.macauth;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		AA0000000000004D4143002B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/MacAuth.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/MacAuth-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = MacAuth;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Macloving, a Space Cherries LLC product. All rights reserved.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.macauth;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		AA0000000000004D4143002D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.macauth.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MacAuth.app/Contents/MacOS/MacAuth";
+			};
+			name = Debug;
+		};
+		AA0000000000004D4143002E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.macauth.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MacAuth.app/Contents/MacOS/MacAuth";
+			};
+			name = Release;
+		};
+		AA0000000000004D41430030 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.macauth.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_TARGET_NAME = MacAuth;
+			};
+			name = Debug;
+		};
+		AA0000000000004D41430031 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.macauth.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_TARGET_NAME = MacAuth;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AA0000000000004D41430026 /* Build configuration list for PBXProject "MacAuth" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000004D41430027 /* Debug */,
+				AA0000000000004D41430028 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000004D41430029 /* Build configuration list for PBXNativeTarget "MacAuth" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000004D4143002A /* Debug */,
+				AA0000000000004D4143002B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000004D4143002C /* Build configuration list for PBXNativeTarget "MacAuthTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000004D4143002D /* Debug */,
+				AA0000000000004D4143002E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000004D4143002F /* Build configuration list for PBXNativeTarget "MacAuthUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000004D41430030 /* Debug */,
+				AA0000000000004D41430031 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		AA0000000000004D41430013 /* XCLocalSwiftPackageReference "Packages/MacAuthCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/MacAuthCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		AA0000000000004D41430032 /* XCRemoteSwiftPackageReference "MaclovingKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/maclovingapp-org/macloving-kit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+		AA0000000000004D41430014 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.10.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AA0000000000004D41430015 /* MacAuthCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA0000000000004D41430013 /* XCLocalSwiftPackageReference "Packages/MacAuthCore" */;
+			productName = MacAuthCore;
+		};
+		AA0000000000004D41430016 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA0000000000004D41430014 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+		AA0000000000004D41430033 /* MaclovingKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA0000000000004D41430032 /* XCRemoteSwiftPackageReference "MaclovingKit" */;
+			productName = MaclovingKit;
+		};
+		AA0000000000004D41430035 /* MaclovingOnboarding */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA0000000000004D41430032 /* XCRemoteSwiftPackageReference "MaclovingKit" */;
+			productName = MaclovingOnboarding;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = AA0000000000004D41430001 /* Project object */;
+}
