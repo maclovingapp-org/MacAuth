@@ -346,11 +346,14 @@ public actor AccountRepository {
     /// the user; the fingerprint is recomputed so duplicate detection stays correct.
     @discardableResult
     public func updateParameters(_ id: UUID, to parameters: OTPParameters) async throws(RepositoryError) -> AccountMetadata {
-        guard var account = accounts[id], account.lifecycle == .active else { throw .accountNotFound }
+        guard accounts[id]?.lifecycle == .active else { throw .accountNotFound }
         guard parameters.type == .hotp || parameters.isPeriodValid else { throw .invalidParameters }
         let secret = try await loadSecret(id)
+        let fingerprint = try await fingerprint(for: secret, parameters: parameters)
+        // Read the account only now: it may have been edited while waiting above.
+        guard var account = accounts[id], account.lifecycle == .active else { throw .accountNotFound }
         account.parameters = parameters
-        account.fingerprint = try await fingerprint(for: secret, parameters: parameters)
+        account.fingerprint = fingerprint
         account.modifiedAt = Date()
         try await persist(account)
         return account
@@ -463,9 +466,13 @@ public actor AccountRepository {
     /// `counter + 1` *before* returning the code. If persisting fails, no code
     /// is returned, so the counter can never silently fall out of sync.
     public func generateNextHOTP(_ id: UUID) async throws(RepositoryError) -> (code: String, usedCounter: UInt64) {
+        guard let requested = accounts[id], requested.lifecycle == .active else { throw .accountNotFound }
+        guard requested.parameters.type == .hotp else { throw .wrongType }
+        let secret = try await loadSecret(id)
+        // Read the counter only now: another request may have used it while
+        // this one waited for the Keychain.
         guard var account = accounts[id], account.lifecycle == .active else { throw .accountNotFound }
         guard account.parameters.type == .hotp else { throw .wrongType }
-        let secret = try await loadSecret(id)
         let used = account.parameters.counter
         guard used < UInt64.max else { throw .invalidParameters }
         let code = OTPGenerator.hotp(
@@ -608,10 +615,9 @@ public actor AccountRepository {
         guard isLoaded else { throw .notLoaded }
         guard synced.parameters.type == .hotp || synced.parameters.isPeriodValid else { throw .invalidParameters }
         let groupID = synced.groupID.flatMap { groups[$0] == nil ? nil : $0 }
+        let fingerprint = try await fingerprint(for: secret, parameters: synced.parameters)
         if var account = accounts[id] {
-            if account.parameters != synced.parameters {
-                account.fingerprint = try await fingerprint(for: secret, parameters: synced.parameters)
-            }
+            if account.parameters != synced.parameters { account.fingerprint = fingerprint }
             account.issuer = synced.issuer
             account.accountName = synced.accountName
             account.parameters = synced.parameters
@@ -634,7 +640,7 @@ public actor AccountRepository {
             sortOrder: synced.sortOrder,
             createdAt: synced.createdAt,
             modifiedAt: synced.modifiedAt,
-            fingerprint: try await fingerprint(for: secret, parameters: synced.parameters),
+            fingerprint: fingerprint,
             lifecycle: .active
         )
         do {

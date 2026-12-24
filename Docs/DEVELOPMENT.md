@@ -4,7 +4,7 @@
 
 - macOS 26.0 or later on a Mac with Apple silicon
 - Xcode 26 with the macOS 26 SDK (Swift 6)
-- Network access on first build to fetch Sparkle 2.10.0 via Swift Package Manager
+- Network access on first build to fetch Sparkle 2.11.1 via Swift Package Manager
 
 ## Build and run
 

@@ -582,11 +582,12 @@ final class AppModel {
         }
     }
 
-    /// Adopts a ⌘C copy performed by SwiftUI so it can be cleared later.
+    /// Takes over a ⌘C copy performed by SwiftUI: writes it again marked as
+    /// concealed (SwiftUI's copy isn't, so clipboard managers would keep it),
+    /// and remembers it so locking, quitting or the timer can clear it.
     func adoptSystemCopy(of code: String) {
-        guard let delay = preferences.clipboardClearDelay.duration,
-              let ticket = clipboard.adoptSystemCopy(of: code) else { return }
-        scheduleClear(ticket, after: delay)
+        guard clipboard.adoptSystemCopy(of: code) != nil else { return }
+        writeToClipboard(code, clearAfter: preferences.clipboardClearDelay.duration)
     }
 
     private func writeToClipboard(_ value: String, clearAfter delay: Duration?) {
@@ -730,6 +731,9 @@ final class AppModel {
     /// Decrypts and merges a backup. Returns an error message, or nil on success.
     func restoreBackup(from url: URL, password: String, in windowID: UUID?) async -> String? {
         let data: Data
+        if let size = try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize, size > BackupArchive.maximumFileBytes {
+            return BackupArchive.ArchiveError.tooLarge.message
+        }
         do {
             data = try Data(contentsOf: url, options: [.mappedIfSafe])
         } catch {

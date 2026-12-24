@@ -24,6 +24,7 @@ struct MacAuthApp: App {
         .defaultSize(width: Seal.windowWidth, height: 780)
         .windowResizability(.contentSize)
         .windowStyle(.hiddenTitleBar)
+        .defaultLaunchBehavior(LaunchConfiguration.isHostingUnitTests ? .suppressed : .automatic)
         .commands {
             MaclovingAboutCommand()
             MacAuthCommands(model: model)
@@ -84,7 +85,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     static var model: AppModel?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        guard let model = Self.model else { return }
+        guard let model = Self.model, !LaunchConfiguration.isHostingUnitTests else { return }
         // Owner review: `-MacAuthOnboardingSnapshots <dir>` writes every onboarding page, then quits.
         let arguments = ProcessInfo.processInfo.arguments
         if let index = arguments.firstIndex(of: "-MacAuthOnboardingSnapshots"), arguments.indices.contains(index + 1) {

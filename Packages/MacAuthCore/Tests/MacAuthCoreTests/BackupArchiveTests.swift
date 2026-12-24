@@ -107,6 +107,23 @@ struct BackupArchiveTests {
         }
     }
 
+    @Test("The slowest header a file may ask for finishes in seconds, and more is refused at once")
+    func costlyHeaders() throws {
+        var file = [UInt8](try Self.sealed())
+        file.replaceSubrange(11..<15, with: [0xFF, 0xFF, 0xFF, 0xFF])
+        let password = SecretBytes(copying: Array("any password".utf8))
+        let clock = ContinuousClock()
+        #expect(clock.measure {
+            #expect(throws: BackupArchive.ArchiveError.invalidHeader) { try BackupArchive.open(Data(file), password: password) }
+        } < .seconds(1))
+        withUnsafeBytes(of: PasswordKDF.maximumIterations.bigEndian) { file.replaceSubrange(11..<15, with: $0) }
+        let elapsed = clock.measure {
+            #expect(throws: BackupArchive.ArchiveError.wrongPasswordOrDamaged) { try BackupArchive.open(Data(file), password: password) }
+        }
+        print("maximum-cost header:", elapsed)
+        #expect(elapsed < .seconds(30))
+    }
+
     @Test("Truncated files are rejected at every length")
     func truncation() throws {
         let data = try Self.sealed()

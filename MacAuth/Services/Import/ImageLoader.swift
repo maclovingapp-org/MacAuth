@@ -17,6 +17,8 @@ enum ImageLoader {
     static let supportedTypes: [UTType] = [.png, .jpeg, .heic, .tiff, .pdf, .image]
     static let maximumFileBytes = 80 * 1_024 * 1_024
     static let maximumPDFPages = 3
+    /// Larger than any real photo or screenshot; more is refused undecoded.
+    static let maximumDeclaredPixels = 1_000_000_000.0
     /// Most files read in one import, so a huge folder can't stall MacAuth.
     static let maximumFilesPerImport = 100
 
@@ -86,17 +88,40 @@ enum ImageLoader {
 
         let options = [kCGImageSourceShouldCache: false] as CFDictionary
         guard let source = CGImageSourceCreateWithURL(url as CFURL, options),
-              CGImageSourceGetCount(source) > 0,
-              let image = CGImageSourceCreateImageAtIndex(source, 0, options) else {
+              CGImageSourceGetCount(source) > 0 else {
+            throw LoadError.unreadable
+        }
+        let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, options) as? [CFString: Any]
+        guard let image = try makeImage(from: source, properties: properties, options: options) else {
             throw LoadError.unreadable
         }
         var orientation = CGImagePropertyOrientation.up
-        if let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+        if let properties,
            let raw = properties[kCGImagePropertyOrientation] as? UInt32,
            let parsed = CGImagePropertyOrientation(rawValue: raw) {
             orientation = parsed
         }
         return [LoadedImage(image: image, orientation: orientation)]
+    }
+
+    /// Decodes at full size, or reduced to `QRDetector.maximumPixels`: a small
+    /// file can declare dimensions that would need gigabytes to decode.
+    private static func makeImage(
+        from source: CGImageSource, properties: [CFString: Any]?, options: CFDictionary
+    ) throws -> CGImage? {
+        let width = (properties?[kCGImagePropertyPixelWidth] as? Double) ?? 0
+        let height = (properties?[kCGImagePropertyPixelHeight] as? Double) ?? 0
+        let pixels = width * height
+        guard pixels <= maximumDeclaredPixels else { throw LoadError.tooLarge }
+        guard pixels > Double(QRDetector.maximumPixels) else {
+            return CGImageSourceCreateImageAtIndex(source, 0, options)
+        }
+        let scale = (Double(QRDetector.maximumPixels) / pixels).squareRoot()
+        return CGImageSourceCreateThumbnailAtIndex(source, 0, [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceThumbnailMaxPixelSize: Int(max(width, height) * scale),
+            kCGImageSourceShouldCache: false,
+        ] as CFDictionary)
     }
 
     private static func renderPDF(_ url: URL) throws -> [LoadedImage] {
@@ -108,10 +133,14 @@ enum ImageLoader {
             guard let page = document.page(at: pageNumber) else { continue }
             let box = page.getBoxRect(.mediaBox)
             let scale = 2.0
-            let width = Int(box.width * scale)
-            let height = Int(box.height * scale)
-            guard width > 0, height > 0, width * height <= QRDetector.maximumPixels,
-                  let context = CGContext(
+            // Compared as Double: a crafted page size may not fit in Int.
+            let pageWidth = box.width * scale
+            let pageHeight = box.height * scale
+            guard pageWidth >= 1, pageHeight >= 1,
+                  pageWidth * pageHeight <= Double(QRDetector.maximumPixels) else { continue }
+            let width = Int(pageWidth)
+            let height = Int(pageHeight)
+            guard let context = CGContext(
                     data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
                     space: CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB(),
                     bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue

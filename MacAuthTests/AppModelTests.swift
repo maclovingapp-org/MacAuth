@@ -7,8 +7,10 @@ import Testing
 final class RecordingPasteboard: PasteboardAccess {
     var changeCount = 0
     var contents: String?
+    var concealedWrites = 0
 
     func writeConcealedString(_ string: String) -> Int {
+        concealedWrites += 1
         changeCount += 1
         contents = string
         return changeCount
@@ -89,6 +91,24 @@ struct AppModelTests {
         harness.pasteboard.userCopies("user text")
         harness.model.lock.lockNow()
         #expect(harness.pasteboard.contents == "user text")
+    }
+
+    @Test("A ⌘C copy is concealed and cleared on lock, even with timed clearing off")
+    func systemCopy() {
+        let harness = ModelHarness()
+        harness.model.preferences.clipboardClearDelay = .never
+        harness.pasteboard.userCopies("123456")
+        harness.model.adoptSystemCopy(of: "123456")
+        #expect(harness.pasteboard.contents == "123456")
+        #expect(harness.pasteboard.concealedWrites == 1)
+        harness.model.lock.lockNow()
+        #expect(harness.pasteboard.contents == nil)
+
+        // Something else copied meanwhile is left alone.
+        harness.pasteboard.userCopies("other text")
+        harness.model.adoptSystemCopy(of: "123456")
+        harness.model.lock.lockNow()
+        #expect(harness.pasteboard.contents == "other text")
     }
 
     @Test("Locking clears codes, cached secrets, revealed keys, and sensitive sheets")

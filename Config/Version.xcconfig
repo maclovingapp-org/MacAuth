@@ -1,5 +1,5 @@
 // Single source of truth for MacAuth's version. Consumed by every target via
 // Shared.xcconfig. Update only with script/release_local.sh, which validates
 // SemVer and keeps CURRENT_PROJECT_VERSION monotonically increasing.
-MARKETING_VERSION = 1.2.1
+MARKETING_VERSION = 1.2.2
 CURRENT_PROJECT_VERSION = 1

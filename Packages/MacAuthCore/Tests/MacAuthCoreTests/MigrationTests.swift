@@ -129,6 +129,24 @@ struct MigrationTests {
         }
     }
 
+    @Test("Random and mutated transfer codes and setup links never crash the parsers")
+    func fuzz() throws {
+        var generator = SystemRandomNumberGenerator()
+        for round in 0..<20_000 {
+            var bytes = (0..<Int.random(in: 0...200, using: &generator)).map { _ in UInt8.random(in: 0...255, using: &generator) }
+            if round % 2 == 0 {
+                // A valid entry (field 1: secret, name, type) with random damage.
+                bytes = [0x0A, 0x14, 0x0A, 0x0A] + Array(repeating: 0x41, count: 10) + [0x12, 0x02, 0x61, 0x3A, 0x30, 0x02]
+                for _ in 0..<Int.random(in: 0...4, using: &generator) {
+                    bytes[Int.random(in: 0..<bytes.count, using: &generator)] = .random(in: 0...255, using: &generator)
+                }
+            }
+            _ = try? MigrationPayloadDecoder.decode(payload: Data(bytes))
+            _ = try? ProvisioningParser.parse("otpauth-migration://offline?data=" + Data(bytes).base64EncodedString())
+            _ = try? ProvisioningParser.parse("otpauth://totp/" + String(decoding: bytes, as: UTF8.self))
+        }
+    }
+
     @Test("Too many entries are rejected")
     func tooMany() {
         var payload = Data()

@@ -379,4 +379,43 @@ struct AccountRepositoryTests {
         #expect(await target.repository.snapshot().accounts.isEmpty)
         #expect(!(await target.secrets.contains(original.id)))
     }
+
+    @Test("Simultaneous HOTP requests never hand out the same counter twice")
+    func concurrentHOTP() async throws {
+        for _ in 0..<50 {
+            let harness = Harness()
+            try await harness.repository.load()
+            let account = try await harness.repository.add(Self.draft(parameters: .hotp(counter: 0)))
+            // A fresh repository has no cached secret, so every request first waits for the store.
+            let repository = harness.relaunched()
+            try await repository.load()
+            let used = try await withThrowingTaskGroup(of: UInt64.self) { group in
+                for _ in 0..<50 {
+                    group.addTask { try await repository.generateNextHOTP(account.id).usedCounter }
+                }
+                return try await group.reduce(into: [UInt64]()) { $0.append($1) }
+            }
+            #expect(used.sorted() == Array(0..<50))
+            #expect(await repository.snapshot().accounts.first?.parameters.counter == 50)
+        }
+    }
+
+    @Test("A rename made while OTP settings are being saved is kept")
+    func editDuringParameterChange() async throws {
+        for _ in 0..<100 {
+            let harness = Harness()
+            try await harness.repository.load()
+            let account = try await harness.repository.add(Self.draft("Old name"))
+            let repository = harness.relaunched()
+            try await repository.load()
+            var renamed = account
+            renamed.issuer = "New name"
+            async let parameters = repository.updateParameters(account.id, to: .totp(digits: .eight))
+            async let details = repository.updateDetails(renamed)
+            _ = try await (parameters, details)
+            let saved = await repository.snapshot().accounts.first
+            #expect(saved?.issuer == "New name")
+            #expect(saved?.parameters == .totp(digits: .eight))
+        }
+    }
 }

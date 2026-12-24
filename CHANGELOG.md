@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.2] — 2026-12-24
+
+- Importing from a damaged PDF or a huge image no longer crashes MacAuth or uses as much memory.
+- Counter-based codes can no longer be used twice when requests overlap.
+- Codes copied with Command-C are marked confidential and cleared when MacAuth locks.
+
 ## [1.2.1] — 2026-11-13
 
 - Accounts now fade gently under the search bar and filters when you scroll, instead of being cut off.

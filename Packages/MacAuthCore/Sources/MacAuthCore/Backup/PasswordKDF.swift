@@ -1,14 +1,14 @@
 import Foundation
 #if canImport(CommonCrypto)
 import CommonCrypto
-#elseif canImport(_CryptoExtras)
-import _CryptoExtras
+#elseif canImport(CryptoExtras)
+import CryptoExtras
 #endif
 
 /// PBKDF2-HMAC-SHA256 from a reviewed system implementation.
 ///
 /// macOS: CommonCrypto's `CCKeyDerivationPBKDF`.
-/// Linux (tests only): swift-crypto's `_CryptoExtras` PBKDF2, which produces
+/// Linux (tests only): swift-crypto's `CryptoExtras` PBKDF2, which produces
 /// identical output; the shared RFC test vectors prove both paths agree.
 public enum PasswordKDF {
     public enum KDFError: Error, Sendable, Equatable {
@@ -54,7 +54,7 @@ public enum PasswordKDF {
         }
         guard status == Int32(kCCSuccess) else { throw .derivationFailed }
         return SymmetricKey(data: derived)
-        #elseif canImport(_CryptoExtras)
+        #elseif canImport(CryptoExtras)
         do {
             let key = try password.withUnsafeBytes { passwordBuffer in
                 try KDF.Insecure.PBKDF2.deriveKey(

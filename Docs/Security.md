@@ -176,7 +176,7 @@ MacAuth makes no stronger claim.
 
 ## Updates
 
-Sparkle 2.10.0 (exact pin), started by MaclovingKit with the free-app feed
+Sparkle 2.11.1 (exact pin), started by MaclovingKit with the free-app feed
 `https://macloving.app/api/v1/apps/macauth/appcast.xml`. EdDSA signature
 verification is always on and Apple code signing is required for distributed
 builds. As a free app MacAuth never signs in to Macloving and never touches the

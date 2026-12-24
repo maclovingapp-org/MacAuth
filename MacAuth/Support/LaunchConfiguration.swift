@@ -15,7 +15,15 @@ struct LaunchConfiguration: Sendable {
     /// (letter, addMenu, moreMenu, contextMenu, newGroup, manual, scan, settings.<Pane>).
     var previewScreen: String?
 
-    static let current = LaunchConfiguration(arguments: ProcessInfo.processInfo.arguments)
+    /// The app is only hosting unit tests. It must not open windows, start
+    /// services, or touch the real Keychain, database or settings.
+    static let isHostingUnitTests = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+
+    static let current: LaunchConfiguration = {
+        var configuration = LaunchConfiguration(arguments: ProcessInfo.processInfo.arguments)
+        if isHostingUnitTests { configuration.isUITesting = true }
+        return configuration
+    }()
 
     init(arguments: [String]) {
         func value(after flag: String) -> String? {

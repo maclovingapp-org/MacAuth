@@ -15,11 +15,11 @@ import PackageDescription
 
 #if os(Linux)
 let cryptoDependencies: [Package.Dependency] = [
-    .package(url: "https://github.com/apple/swift-crypto.git", exact: "3.15.1")
+    .package(url: "https://github.com/apple/swift-crypto.git", from: "5.1.2")
 ]
 let cryptoProducts: [Target.Dependency] = [
     .product(name: "Crypto", package: "swift-crypto"),
-    .product(name: "_CryptoExtras", package: "swift-crypto"),
+    .product(name: "CryptoExtras", package: "swift-crypto"),
 ]
 #else
 let cryptoDependencies: [Package.Dependency] = []
